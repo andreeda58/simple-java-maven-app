@@ -36,7 +36,7 @@ jobs:
         password: ${{ secrets.DOCKERTOKEN }}
         
     - name: Build Docker image
-      run: docker build -t ${{ secrets.DOCKER_USERNAME }}/weather-app:latest .
+      run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/app:latest .
 
     - name: Push Docker image
-      run: docker push ${{ secrets.DOCKER_USERNAME }}/weather-app:latest
+      run: docker push ${{ vars.DOCKERHUB_USERNAME }}/app:latest
