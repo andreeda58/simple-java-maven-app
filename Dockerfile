@@ -1,10 +1,15 @@
-FROM maven:3.9.12-eclipse-temurin-25 as build
+FROM maven:3.9.12-eclipse-temurin-25 AS build
+
 WORKDIR /app
+
 COPY . .
-RUN mvm -B release:update-version
-RUN mvm clean package
+
+RUN mvn -B clean package
 
 FROM eclipse-temurin:25-jre
+
 WORKDIR /app
-COPY --from=build /app/target/*.jar /app/app.jar
-CMD ["java","-jar","/app/app.jar"]
+
+COPY --from=build /app/target/*.jar app.jar
+
+CMD ["java", "-jar", "app.jar"]
