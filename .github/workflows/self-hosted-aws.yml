@@ -9,6 +9,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     environment: docker-token
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Checkout repository
@@ -26,7 +29,7 @@ jobs:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v2
         with:
-          role-to-assume: arn:aws:iam::336090301374:policy/aws-docker-push
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: us-east-1
       - name: Push to ECR
         id: ecr
