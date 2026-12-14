@@ -1,17 +1,19 @@
-name: Java CI with Maven
+name: Build and push Docker image self hosted
 
 on:
-  push:
-    branches: ["master"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    environment: docker-token
-    permissions:
-      contents: read
-      id-token: write
+
+  build-and-push:
+    runs-on: self-hosted
+    env:
+      AWS_REGION: eu-north-1
+      ECR_REGISTRY: 336090301374.dkr.ecr.us-east-1.amazonaws.com
+      ECR_REPOSITORY: java-app
 
     steps:
       - name: Checkout repository
